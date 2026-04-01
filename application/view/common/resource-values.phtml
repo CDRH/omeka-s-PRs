@@ -33,8 +33,9 @@ foreach ($values as $term => $propertyData):
     } else {
         $propertyTerm = null;
     }
+    $propertyClass = strtolower(preg_replace('([^a-zA-Z0-9\-])', '-', $escape($propertyLabel)));
 ?>
-    <div class="property">
+    <div class="property<?php if (count($values) > 0 && $propertyValues): echo " " . $propertyClass; endif; ?>">
         <dt>
         <?php echo $escape($propertyLabel); ?>
         <?php if ($propertyTerm !== null): ?>
